@@ -1,0 +1,2 @@
+# No third-party packages are required.
+# The scripts run on Python 3.10+ using only the standard library.

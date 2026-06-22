@@ -1,0 +1,50 @@
+{
+  "metadata": {},
+  "result": {
+    "dataset": {
+      "name": "Stocks.csv",
+      "rows": 524,
+      "date_range": "1990-01-01 - 2022-06-28",
+      "short_description": "Monthly stock and index price data for large technology companies and US market indexes."
+    },
+    "trends": [
+      "AMZN has the largest growth from first available price: 139230.3%.",
+      "MSFT and AAPL also show very strong long-term growth: 63423.0% and 56573.4%.",
+      "XRX is the weakest long-term series in this dataset, with much lower growth than the technology leaders.",
+      "Nasdaq grew more than S&P 500 over the full available period, which fits the technology-heavy composition of Nasdaq."
+    ],
+    "anomalies": [
+      {
+        "asset": "AMZN",
+        "date": "1998-06-01",
+        "finding": "Very large monthly jump of 126.38%.",
+        "possible_explanation": "High volatility of a young public company or adjusted-price effects.",
+        "needs_manual_check": true
+      },
+      {
+        "asset": "^GSPC",
+        "date": "2008-10-01",
+        "finding": "Large market drop of -16.94%.",
+        "possible_explanation": "Likely broad market stress; the exact cause needs external validation.",
+        "needs_manual_check": true
+      },
+      {
+        "asset": "AAPL",
+        "date": "2000-09-01",
+        "finding": "Large monthly drop of -57.74%.",
+        "possible_explanation": "Could be market event, company-specific news, or adjusted-price artifact.",
+        "needs_manual_check": true
+      }
+    ],
+    "data_quality": [
+      "There are 133 rows with no numeric prices.",
+      "Several assets have shorter histories, so direct full-period comparison is biased.",
+      "Prices should be converted to returns or normalized indexes before comparing assets."
+    ],
+    "next_steps": [
+      "Remove empty numeric rows before return calculations.",
+      "Build normalized price charts from a common start date.",
+      "Check extreme returns against Yahoo Finance and corporate-action history."
+    ]
+  }
+}
